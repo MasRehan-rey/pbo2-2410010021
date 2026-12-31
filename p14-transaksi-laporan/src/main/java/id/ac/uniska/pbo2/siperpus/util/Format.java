@@ -1,0 +1,3 @@
+package id.ac.uniska.pbo2.siperpus.util;
+import java.text.NumberFormat; import java.time.LocalDate; import java.time.format.*; import java.util.Locale;
+public final class Format { private static final DateTimeFormatter F=DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT); private Format(){} public static LocalDate parseTanggal(String s){return LocalDate.parse(s.trim(),F);} public static String tanggal(LocalDate d){return F.format(d);} public static String rupiah(long n){return NumberFormat.getCurrencyInstance(new Locale("id","ID")).format(n).replace(",00","");} }

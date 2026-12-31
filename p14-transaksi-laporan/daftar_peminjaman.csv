@@ -1,0 +1,10 @@
+﻿ID;NPM;Anggota;Kode;Judul Buku;Tanggal Pinjam;Jatuh Tempo;Tanggal Kembali;Denda
+9;2410010001;Siti Rahmah;BD-001;Sistem Basis Data;2026-01-02;2026-01-09;-;0
+1;2410010001;Siti Rahmah;PBO-001;Core Java Fundamentals;2026-09-01;2026-09-08;2026-09-07;0
+2;2410010002;Budi Santoso;RPL-001;UML Distilled;2026-09-02;2026-09-09;2026-09-12;3000
+3;2410010003;Nur Aisyah;PBO-001;Core Java Fundamentals;2026-09-05;2026-09-12;-;0
+4;2410010004;Ahmad Fauzi;HCI-001;Don't Make Me Think;2026-09-11;2026-09-18;-;0
+5;2410010001;Siti Rahmah;GIT-001;Pro Git;2026-09-14;2026-09-21;2026-09-20;0
+6;2410020005;Rizky Pratama;PBO-002;Java How to Program;2026-09-15;2026-09-22;-;0
+7;2410020006;Dewi Lestari;PBO-001;Core Java Fundamentals;2026-09-20;2026-09-27;2026-09-30;3000
+8;2410010002;Budi Santoso;BD-001;Sistem Basis Data;2026-09-25;2026-10-02;-;0

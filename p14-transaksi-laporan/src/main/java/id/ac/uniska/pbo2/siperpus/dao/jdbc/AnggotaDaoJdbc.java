@@ -1,0 +1,11 @@
+package id.ac.uniska.pbo2.siperpus.dao.jdbc;
+import id.ac.uniska.pbo2.siperpus.config.Database; import id.ac.uniska.pbo2.siperpus.dao.*; import id.ac.uniska.pbo2.siperpus.model.Anggota; import java.sql.*; import java.util.*;
+public class AnggotaDaoJdbc implements AnggotaDao {
+ private static final String Q="SELECT id,npm,nama,prodi,email FROM anggota";
+ public List<Anggota> semua(){return query(Q+" ORDER BY npm");} public List<Anggota> cari(String k){String p="%"+k+"%";return query(Q+" WHERE npm LIKE ? OR nama LIKE ? ORDER BY npm",p,p);} public Anggota cariId(int id){List<Anggota> x=query(Q+" WHERE id=?",id);return x.isEmpty()?null:x.get(0);} public Anggota cariNpm(String npm){List<Anggota>x=query(Q+" WHERE npm=?",npm);return x.isEmpty()?null:x.get(0);}
+ public Anggota tambah(Anggota a){String sql="INSERT INTO anggota(npm,nama,prodi,email) VALUES(?,?,?,?)";try(Connection c=Database.buka();PreparedStatement p=c.prepareStatement(sql,Statement.RETURN_GENERATED_KEYS)){isi(p,a.npm(),a.nama(),a.prodi(),a.email());p.executeUpdate();try(ResultSet r=p.getGeneratedKeys()){r.next();return a.denganId(r.getInt(1));}}catch(SQLException e){throw new DataAksesException("Anggota gagal disimpan.",e);}}
+ public void ubah(Anggota a){try(Connection c=Database.buka();PreparedStatement p=c.prepareStatement("UPDATE anggota SET npm=?,nama=?,prodi=?,email=? WHERE id=?")){isi(p,a.npm(),a.nama(),a.prodi(),a.email(),a.id());p.executeUpdate();}catch(SQLException e){throw new DataAksesException("Anggota gagal diubah.",e);}}
+ public void hapus(int id){try(Connection c=Database.buka();PreparedStatement p=c.prepareStatement("DELETE FROM anggota WHERE id=?")){p.setInt(1,id);p.executeUpdate();}catch(SQLException e){throw new DataAksesException("Anggota gagal dihapus.",e);}}
+ private List<Anggota> query(String sql,Object...v){try(Connection c=Database.buka();PreparedStatement p=c.prepareStatement(sql)){isi(p,v);try(ResultSet r=p.executeQuery()){List<Anggota>x=new ArrayList<>();while(r.next())x.add(new Anggota(r.getInt("id"),r.getString("npm"),r.getString("nama"),r.getString("prodi"),r.getString("email")));return x;}}catch(SQLException e){throw new DataAksesException("Data anggota gagal dibaca.",e);}}
+ private static void isi(PreparedStatement p,Object...v)throws SQLException{for(int i=0;i<v.length;i++)p.setObject(i+1,v[i]);}
+}
